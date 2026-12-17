@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffedf3">
+<title>Uma carta para Rayhane ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,serif;background:linear-gradient(145deg,#fff1f5,#ffe0eb);color:#8e2348;text-align:center;min-height:100vh}
+main{width:min(920px,94%);margin:32px auto;padding:clamp(20px,5vw,48px);background:#ffffffd9;border:2px solid #ffc1d3;border-radius:28px;box-shadow:0 15px 45px #c64d7530}
+h1{font-size:clamp(2.2rem,8vw,4.5rem);margin:8px 0;color:#e34878;text-shadow:0 3px 0 #ffd2df}
+.subtitle{font-size:1.1rem;color:#a84a68}
+.heart{font-size:clamp(5rem,20vw,9rem);line-height:1.2;filter:drop-shadow(0 8px 12px #e95d8b55);animation:pulse 1.8s infinite}
+@keyframes pulse{50%{transform:scale(1.08)}}
+.card{background:#fff6f9;border:1px solid #ffd0df;border-radius:20px;padding:clamp(18px,4vw,34px);margin:24px 0;text-align:left;line-height:1.9;font-size:clamp(1rem,2.8vw,1.18rem);white-space:pre-line}
+.signature{text-align:right;font-size:1.2rem;color:#d83d70;font-style:italic}
+.qr-wrap{margin:28px auto;padding:18px;background:white;border-radius:22px;width:max-content;max-width:100%;box-shadow:0 5px 20px #d34d7720}
+#qrcode{display:flex;justify-content:center;max-width:100%;overflow:hidden}
+#qrcode img,#qrcode canvas{max-width:100%;height:auto}
+.small{font: .9rem Arial,sans-serif;color:#986477;max-width:520px;margin:12px auto}
+button{border:0;border-radius:999px;padding:14px 22px;background:#e84b7b;color:white;font-size:1rem;cursor:pointer;box-shadow:0 5px 14px #e84b7b44}
+button:hover{background:#c92f62}
+.hidden{display:none}
+.float{position:fixed;bottom:-30px;pointer-events:none;animation:rise 6s linear forwards;z-index:5}
+@keyframes rise{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+footer{font: .85rem Arial,sans-serif;color:#a86a80;margin:22px}
+</style>
+</head>
+<body>
+<main>
+  <div class="heart">💗</div>
+  <h1>Rayhane</h1>
+  <p class="subtitle">Uma mensagem feita com carinho, especialmente para você.</p>
+
+  <section class="card" id="declaracao">
+Rayhane,
+
+Talvez eu não consiga encontrar palavras suficientes para explicar o quanto você é especial, mas quero tentar.
+
+Em cada pequeno instante ao seu lado, o mundo ganha mais cor e o meu coração encontra o seu lugar favorito. Seu jeito, seu sorriso e até as pequenas coisas que talvez você nem perceba conseguem tornar meus dias mais bonitos.
+
+Quero que você saiba que sua presença é importante para mim. Não preciso de momentos perfeitos ou de grandes acontecimentos: às vezes, uma conversa simples, uma risada inesperada ou apenas saber que você está bem já faz meu dia melhor.
+
+Eu admiro a pessoa que você é e espero que nunca se esqueça do quanto merece ser valorizada, respeitada e tratada com carinho. Não quero prometer um mundo perfeito; quero demonstrar, com sinceridade e atitudes, que meu carinho por você é verdadeiro.
+
+Se eu pudesse escolher uma lembrança para guardar, escolheria muitos daqueles pequenos momentos que fazem a gente sorrir sem perceber. E, se pudesse fazer um pedido, seria que a vida te desse muitos motivos para sorrir.
+
+Obrigado por ser alguém tão especial. Esta mensagem é uma forma simples de dizer algo que talvez eu não consiga falar tão bem pessoalmente:
+
+Você é muito importante para mim, Rayhane. ❤️
+
+Com carinho,
+Felipe
+  </section>
+
+  <p class="signature">Feito especialmente para você ❤️</p>
+
+  <button id="heartButton" type="button">Enviar mais corações 💕</button>
+
+  <section class="qr-wrap" id="qrArea">
+    <div id="qrcode"></div>
+    <p class="small" id="qrHelp">Este QR Code será criado automaticamente quando a página estiver publicada na internet.</p>
+  </section>
+  <footer>Uma pequena página, uma grande declaração. 💗</footer>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const qr = document.getElementById('qrcode');
+const help = document.getElementById('qrHelp');
+if (location.protocol === 'http:' || location.protocol === 'https:') {
+  if (window.QRCode) {
+    new QRCode(qr, {text: location.href, width: 220, height: 220,
+      colorDark: '#c83265', colorLight: '#ffffff',
+      correctLevel: QRCode.CorrectLevel.H});
+    help.textContent = 'Escaneie este código para abrir esta mesma declaração.';
+  } else {
+    help.textContent = 'Não foi possível carregar o gerador de QR Code. Verifique sua conexão.';
+  }
+} else {
+  help.textContent = 'Publique esta página na internet para gerar um QR Code que funcione em outros celulares.';
+}
+document.getElementById('heartButton').addEventListener('click', () => {
+  for(let i=0;i<18;i++){
+    const el=document.createElement('span');
+    el.className='float';
+    el.textContent=['💗','💕','❤️','💖'][Math.floor(Math.random()*4)];
+    el.style.left=Math.random()*100+'vw';
+    el.style.fontSize=(18+Math.random()*24)+'px';
+    el.style.animationDuration=(4+Math.random()*3)+'s';
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),7000);
+  }
+});
+</script>
+</body>
+</html>
